@@ -1,7 +1,7 @@
 app:
   name: short-app
   image: antonlarichev/short-app
-  version: v.1.4
+  version: v1.4
   components: frontend
   port: 80
   replicas: 1
