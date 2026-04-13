@@ -8,3 +8,48 @@ app:
   limits:
     memory: "128Mi"
     cpu: "100m"
+
+api:
+  name: short-api
+  image: antonlarichev/short-api
+  version: v1.0
+  components: backend
+  port: 3000
+  replicas: 1
+  limits:
+    memory: "500Mi"
+    cpu: "500m"
+  envs: 
+    - DATABASE_URL
+
+postgres:
+  name: postgres
+  image: postgres
+  version: "16.0"
+  components: postgres
+  port: 5432
+  limits:
+    memory: "500Mi"
+    cpu: "300m"
+  envs:
+    - POSTGRES_DB
+    - POSTGRES_USER
+    - POSTGRES_PASSWORD
+
+database:
+  user: demo
+  password: demo
+  db: demo
+
+env: production
+values:
+  req:
+    limits:
+      memory: "128Mi"
+      cpu: "100m"
+
+names:
+  - name: Anton
+    role: admin
+  - name: Vasya
+    role: user

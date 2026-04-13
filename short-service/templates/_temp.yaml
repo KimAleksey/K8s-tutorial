@@ -1,0 +1,4 @@
+{{- define "chart.labels" }}
+date: {{ now | htmlDate }}
+name: {{ .Values.app.name | upper | quote }}
+{{- end }}
